@@ -52,6 +52,7 @@ jobs:
             exit 1
           fi
           PROJ_DIR=$(dirname "$PROJ_FILE")
+          sed -i 's/"Preview reply sent: "\$text""/"Preview reply sent: \$text"/g' "$PROJ_DIR/app/src/main/java/com/liquidpill/app/service/LiquidPillOverlayService.kt" || true
           echo "Building project in: $PROJ_DIR"
           gradle -p "$PROJ_DIR" :app:assembleDebug --stacktrace --no-daemon
           echo "PROJ_DIR=$PROJ_DIR" >> "$GITHUB_ENV"
